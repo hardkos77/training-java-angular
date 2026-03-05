@@ -1,0 +1,12 @@
+package com.example.demo.service;
+
+import com.example.demo.entities.Produits;
+
+public interface ProduitService {
+	Produits saveProduit(Produits p);
+	Produits updateproduit(Produits p);
+	void deleteProduit(Produits p);
+	void deleteProduitById(Long id);
+	Produits getProduit(Long id);
+	List<Produits> getAllProduits();
+}

@@ -1,0 +1,47 @@
+package com.example.demo.service;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.example.demo.entities.Produits;
+import com.example.demo.repository.ProduitsRepository;
+
+@Service
+public class ProduitServiceImpl implements ProduitService {
+
+    @Autowired
+    private ProduitsRepository produitsRepository;
+
+    @Override
+    public Produits saveProduit(Produits p) {
+        return produitsRepository.save(p);
+    }
+
+    @Override
+    public Produits updateProduit(Produits p) {
+        return produitsRepository.save(p);
+    }
+
+    @Override
+    public void deleteProduit(Produits p) {
+        produitsRepository.delete(p);
+    }
+
+    @Override
+    public void deleteProduitById(Long id) {
+        produitsRepository.deleteById(id);
+    }
+
+    @Override
+    public Produits getProduit(Long id) {
+        return produitsRepository.findById(id).orElse(null);
+        // ou mieux: .orElseThrow(() -> new RuntimeException("Produit introuvable"));
+    }
+
+    @Override
+    public List<Produits> getAllProduits() {
+        return produitsRepository.findAll();
+    }
+}

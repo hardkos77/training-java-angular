@@ -1,0 +1,45 @@
+package com.example.demo.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.example.demo.entities.Produits;
+import com.example.demo.repository.ProduitsRepository;
+
+@Service
+public class ProduitServiceImpl implements ProduitService{
+	
+	@Autowired
+	ProduitsRepository produitsRepository;
+	
+	@Override
+	public Produits saveProduit(Produits p) {
+		return produitsRepository.save(p);
+	}
+	
+	@Override
+	public Produits updateProduit(Produits p) {
+		return produitsRepository.save(p);
+	}
+	
+	@Override
+	public Produits deleteProduit(Produits p) {
+		produitsRepository.delete(p);
+	}
+	
+	@Override
+	public Produits deleteProduitById(Produits p) {
+		produitsRepository.deleteById(id);
+	}
+
+	@Override
+	public Produits getProduit(Long id) {
+		produitsRepository.findById(id).get();
+	}
+	
+	@Override
+	public List<Produits> getAllProduits(Long id) {
+		produitsRepository.findAll(id);
+	}
+
+}

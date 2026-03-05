@@ -1,0 +1,16 @@
+package com.example.demo.service;
+
+import com.example.demo.entities.Produits;
+
+public class ProduitServiceImpl implements ProduitService{
+	@Override
+	public Produits saveProduit(Produits p) {
+		return null;
+	}
+	
+	@Override
+	public Produits updateProduit(Produits p) {
+		return null;
+	}
+
+}
